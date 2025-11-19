@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Dashboard</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            background: linear-gradient(to right, #283048, #859398);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+        }
+        button {
+            background: red;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dam Overflow Prediction - Government Panel</h1>
+        <label for="dateInput">Enter Date (YYYY-MM-DD):</label>
+        <input type="date" id="dateInput">
+        <button onclick="predictWaterLevel()">Predict</button>
+        
+        <h2>Prediction Results:</h2>
+        <pre id="predictionResult">No prediction yet.</pre>
+        <button id="alertButton" style="display: none;" onclick="sendAlert()">Send Alert</button>
+    </div>
+    <script>
+        async function predictWaterLevel() {
+            const date = document.getElementById("dateInput").value;
+            if (!date) {
+                alert("Please enter a date");
+                return;
+            }
+            
+            const response = await fetch("http://127.0.0.1:5000/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ date })
+            });
+            
+            const data = await response.json();
+            document.getElementById("predictionResult").innerText = JSON.stringify(data, null, 2);
+            
+            if (data.alert !== "green") {
+                document.getElementById("alertButton").style.display = "block";
+            }
+        }
+        function sendAlert() {
+            alert("Alert sent to citizens!");
+        }
+    </script>
+</body>
+</html>

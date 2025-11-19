@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Alerts</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dam Alert System - Citizen Panel</h1>
+        <h2>Status:</h2>
+        <div id="alertBox"></div>
+        <p id="alertMessage">Checking for alerts...</p>
+        <h3>Evacuation Centers:</h3>
+        <ul>
+            <li>Safe Haven Shelter</li>
+            <li>Green Valley Refuge</li>
+            <li>Horizon Relief Camp</li>
+        </ul>
+    </div>
+    <script>
+        async function fetchAlert() {
+            const response = await fetch("http://127.0.0.1:5000/get_alert");
+            const data = await response.json();
+            document.getElementById("alertMessage").innerText = data.message;
+            document.getElementById("alertBox").style.backgroundColor = data.alert;
+        }
+        setInterval(fetchAlert, 5000);
+        fetchAlert();
+    </script>
+</body>
+</html>

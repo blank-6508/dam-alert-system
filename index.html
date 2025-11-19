@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dam Alert System - Login</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        .login-container {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0px 0px 15px rgba(0, 255, 255, 0.3);
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            background: #00c6ff;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login to Dam Alert System</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <select id="userType">
+            <option value="government">Government</option>
+            <option value="citizen">Citizen</option>
+        </select>
+        <button onclick="login()">Sign In</button>
+    </div>
+    <script>
+        function login() {
+            const userType = document.getElementById("userType").value;
+            if (userType === "government") {
+                window.location.href = "government.html";
+            } else {
+                window.location.href = "citizen.html";
+            }
+        }
+    </script>
+</body>
+</html>
